@@ -1,0 +1,102 @@
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile Page</title>
+  <link href="styles.css" rel="stylesheet">
+  <script type="module" src="profile.js"></script>
+</head>
+<body>
+  <!-- Update SVG filters for more subtle hand-drawn effect -->
+  <svg style="position: absolute; width: 0; height: 0;" aria-hidden="true">
+    <filter id="handdrawn">
+      <feTurbulence type="turbulence" baseFrequency="0.02" numOctaves="3" result="noise" seed="1"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.5" />
+    </filter>
+    <filter id="handdrawn-light">
+      <feTurbulence type="turbulence" baseFrequency="0.02" numOctaves="3" result="noise" seed="1"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="0.5" />
+    </filter>
+    <filter id="paper">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" />
+    </filter>
+  </svg>
+
+  <div class="container">
+    <header class="profile-header">
+      <div class="profile-info">
+        <div class="avatar-container">
+          <img class="avatar" src="" alt="Profile avatar">
+        </div>
+        <div class="user-info">
+          <h1 class="username">@<span id="username"></span></h1>
+          <p class="bio" id="description"></p>
+          <div class="social-links">
+            <div class="twitter" id="twitter-container">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+              </svg>
+              <a href="" target="_blank" id="twitter-link"></a>
+            </div>
+            <div class="discord" id="discord-container">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515a.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0a12.64 12.64 0 0 0-.617-1.25a.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057a19.9 19.9 0 0 0 5.993 3.03a.078.078 0 0 0 .084-.028a14.09 14.09 0 0 0 1.226-1.994a.076.076 0 0 0-.041-.106a13.107 13.107 0 0 1-1.872-.892a.077.077 0 0 1-.008-.128a10.2 10.2 0 0 0 .372-.292a.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127a12.299 12.299 0 0 1-1.873.892a.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028a19.839 19.839 0 0 0 6.002-3.03a.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419c0-1.333.956-2.419 2.157-2.419c1.21 0 2.176 1.096 2.157 2.42c0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419c0-1.333.955-2.419 2.157-2.419c1.21 0 2.176 1.096 2.157 2.42c0 1.333-.946 2.418-2.157 2.418z"/>
+              </svg>
+              <span id="discord-username"></span>
+            </div>
+          </div>
+        </div>
+        <div class="action-buttons">
+          <!-- Fork button will be added here dynamically -->
+        </div>
+        <button id="follow-btn" class="follow-button">Follow</button>
+      </div>
+      
+      <div class="stats">
+        <div class="stat">
+          <span id="followers-count">0</span>
+          <label>Followers</label>
+        </div>
+        <div class="stat">
+          <span id="following-count">0</span>
+          <label>Following</label>
+        </div>
+        <div class="stat">
+          <span id="total-likes">0</span>
+          <label>Total Likes</label>
+        </div>
+        <div class="stat">
+          <span id="total-views">0</span>
+          <label>Total Views</label>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <div class="projects-container">
+        <h2>Projects</h2>
+        <div id="projects-grid" class="projects-grid">
+          <!-- Projects will be inserted here -->
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Add the modal HTML at the end of the body -->
+  <div id="modal-overlay" class="modal-overlay">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 class="modal-title" id="modal-title">Followers</h2>
+        <button class="modal-close" id="modal-close">×</button>
+      </div>
+      <div class="modal-content">
+        <div id="users-list" class="user-list">
+          <!-- Users will be inserted here -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"4c6229722a6346bc8eb5cb0e5eae5d41","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+</body>
+</html>
